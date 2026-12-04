@@ -1,0 +1,28 @@
+Шаг 1. Распаковать архив в папку, например:
+C:\stepdiff
+Шаг 2. Установить Miniconda/Anaconda.
+Шаг 3. Открыть Anaconda Prompt и последовательно выполнть:
+
+cd C:\stepdiff
+
+conda create -n stepdiff -c conda-forge python=3.10 pythonocc-core -y
+
+conda activate stepdiff
+
+python -m pip install -r requirements.txt
+
+Шаг 4. Создать тестовые модели.
+
+python make_samples.py
+
+Программа создаст две модели:
+box_a.step — параллелепипед 20 × 20 × 20.
+box_b.step — параллелепипед 24 × 20 × 20.
+
+Шаг 5. Запустить сравнение.
+
+python main.py samples/box_a.step samples/box_b.step --report result.html
+
+После выполнения должны появиться:
+result.html — отчёт сравнения;
+result_3d.html — интерактивная 3D-визуализация.
